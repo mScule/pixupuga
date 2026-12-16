@@ -75,7 +75,7 @@ function findPlayer(grid: TileGrid): number {
 }
 
 function findTraps(grid: TileGrid): number[] {
-    let traps = [];
+    let traps: number[] = [];
 
     grid.forEach((stack, location) => {
         switch (stack[StackLevel.Lower]) {
@@ -90,7 +90,7 @@ function findTraps(grid: TileGrid): number[] {
 }
 
 function findRollers(grid: TileGrid): number[] {
-    let rollers = [];
+    let rollers: number[] = [];
 
     grid.forEach((stack, location) => {
         switch (stack[StackLevel.Lower]) {

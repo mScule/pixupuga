@@ -2,4 +2,4 @@ import type TileType from "./TileType";
 
 type TileStack = [TileType, TileType];
 
-export default TileStack;
+export type { TileStack as default };

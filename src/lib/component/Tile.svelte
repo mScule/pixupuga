@@ -52,7 +52,7 @@
         `animation-delay:${(Math.random() * 1000 * 2).toFixed(2)}ms`;
 
     function setTile(
-        source: string,
+        source: string | null,
         alternative: string,
         inlineStyles?: string[],
         styleClasses?: string[]

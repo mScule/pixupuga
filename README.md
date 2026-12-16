@@ -11,7 +11,7 @@ You can try it [here](https://mscule.itch.io/pixupuga)!
 ### Install following:
 
 VS Code ([Link](https://code.visualstudio.com/)) \
-Node.js (18 or newer) and Npm ([Link](https://nodejs.org/en/)) \
+Node.js (20.19 or newer) and Npm ([Link](https://nodejs.org/en/)) \
 Yarn ([Link](https://classic.yarnpkg.com/lang/en/docs/install/#windows-stable)) \
 Svelte for VS Code ([Link](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)) \
 EditorConfig for VS Code ([Link](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig))
@@ -26,5 +26,7 @@ Run `yarn install` to install dependencies.
 `yarn dev --host` Starts the dev server, but also makes it avaliable for others
                   in the same network. \
 `yarn build` Builds the project.
+`yarn build:itch` Builds the project and packs it into `pixupuga-itch.zip`,
+                  ready to be uploaded to itch.io as an HTML game.
 
 _To terminate any of the commands in the terminal, hit `CTRL + C`_

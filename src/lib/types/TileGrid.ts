@@ -2,4 +2,4 @@ import type TileStack from "./TileStack";
 
 type TileGrid = TileStack[];
 
-export default TileGrid
+export type { TileGrid as default };

@@ -18,4 +18,4 @@ export interface Level {
     higher: GridDefinition;
 }
 
-export default Level;
+export type { Level as default };
