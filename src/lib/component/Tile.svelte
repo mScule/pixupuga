@@ -47,7 +47,7 @@
     let iss: string | null = null;
     let alt: string = "";
 
-    const setZIndex = () => `z-index:${zIndex}`;
+    const setZIndex = () => `z-index:${zIndex * 2 + 1}`;
     const setRandomAnimationDelay = () =>
         `animation-delay:${(Math.random() * 1000 * 2).toFixed(2)}ms`;
 
@@ -247,12 +247,15 @@
     }
 </script>
 
-{#if src && iss && scs}
+{#if src}
+    <img
+        {src}
+        alt=""
+        aria-hidden="true"
+        class="shadow {scs ?? ''}"
+        style="{iss ?? ''};z-index:{zIndex * 2}"
+    />
     <img {src} {alt} style={iss} class={scs} />
-{:else if src && iss}
-    <img {src} {alt} style={iss} />
-{:else if src}
-    <img {src} {alt} />
 {/if}
 
 <style>
@@ -264,6 +267,13 @@
         height: var(--size-tile);
 
         image-rendering: pixelated;
+    }
+
+    .shadow {
+        display: var(--shadow-display-game);
+        top: var(--shadow-offset-game);
+
+        filter: brightness(0);
     }
 
     .collectable {

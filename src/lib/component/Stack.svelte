@@ -26,8 +26,4 @@
         margin: 0;
         padding: 0;
     }
-
-    :global(.stack > *) {
-        filter: var(--drop-shadow-game);
-    }
 </style>
