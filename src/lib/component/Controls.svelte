@@ -5,13 +5,13 @@
 
     import isFullscreenEnabled from "../settings/Fullscreen";
 
-    export let handleUp: () => void | null = null;
-    export let handleDown: () => void | null = null;
-    export let handleLeft: () => void | null = null;
-    export let handleRight: () => void | null = null;
+    export let handleUp: (() => void) | null = null;
+    export let handleDown: (() => void) | null = null;
+    export let handleLeft: (() => void) | null = null;
+    export let handleRight: (() => void) | null = null;
 
     export let handleActionPrimary: () => void = () => {};
-    export let handleActionSecondary: () => void | null = null;
+    export let handleActionSecondary: (() => void) | null = null;
 
     function handleKeyboardInput(event: KeyboardEvent) {
         switch (event.key) {
@@ -43,38 +43,41 @@
 {#if !isFullscreenEnabled()}
     <nav>
         <div class="d-pad">
-            <button class="up" on:click={handleUp} disabled={!handleUp}>
-                <div class="arrow" />
+            <button class="up" aria-label="Up" on:click={handleUp} disabled={!handleUp}>
+                <div class="arrow"></div>
             </button>
-            <button class="down" on:click={handleDown} disabled={!handleDown}>
-                <div class="arrow" />
+            <button class="down" aria-label="Down" on:click={handleDown} disabled={!handleDown}>
+                <div class="arrow"></div>
             </button>
-            <button class="left" on:click={handleLeft} disabled={!handleLeft}>
-                <div class="arrow" />
+            <button class="left" aria-label="Left" on:click={handleLeft} disabled={!handleLeft}>
+                <div class="arrow"></div>
             </button>
             <button
                 class="right"
+                aria-label="Right"
                 on:click={handleRight}
                 disabled={!handleRight}
             >
-                <div class="arrow" />
+                <div class="arrow"></div>
             </button>
         </div>
 
         <div class="action-buttons">
             <button
                 class="action-primary-location"
+                aria-label="Primary action"
                 on:click={handleActionPrimary}
             >
-                <div class="action-primary" />
+                <div class="action-primary"></div>
             </button>
 
             <button
                 class="action-secondary-location"
+                aria-label="Secondary action"
                 on:click={handleActionSecondary}
                 disabled={!handleActionSecondary}
             >
-                <div class="action-secondary" />
+                <div class="action-secondary"></div>
             </button>
         </div>
     </nav>

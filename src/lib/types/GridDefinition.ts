@@ -1,3 +1,3 @@
 type GridDefinition = Record<string, string>;
 
-export default GridDefinition;
+export type { GridDefinition as default };

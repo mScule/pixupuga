@@ -30,12 +30,12 @@
     let showableHint: string | null = null;
 
     let boulders: ({ location: number; movement: Movement } | null)[] = [];
-    let boulderInterval = null;
+    let boulderInterval: ReturnType<typeof setInterval> | null = null;
 
-    let trapSpikesInterval = null;
+    let trapSpikesInterval: ReturnType<typeof setInterval> | null = null;
     let trapSpikeSoundUpDown = false;
 
-    let rollersInterval = null;
+    let rollersInterval: ReturnType<typeof setInterval> | null = null;
 
     function getLowerTileAt(location: number): TileType {
         return isInsideGrid(grid, location)
@@ -139,7 +139,7 @@
             }
 
             if (lowerTileAtNewPlayerLocation === TileType.LowerHintUnused) {
-                showableHint = level.hint;
+                showableHint = level.hint ?? null;
                 setLowerTileAt(newPlayerLocation, TileType.LowerHintUsed);
             } else {
                 showableHint = null;
@@ -454,9 +454,10 @@
                 break;
 
             case TileType.UpperBoulderMoving:
-                boulders.find(
-                    (boulder) => boulder.location === rollerLocation
-                ).movement = movement;
+                const movingBoulder = boulders.find(
+                    (boulder) => boulder?.location === rollerLocation
+                );
+                if (movingBoulder) movingBoulder.movement = movement;
                 break;
         }
     }
@@ -514,7 +515,7 @@
     onDestroy(() => {
         boulderInterval !== null && clearInterval(boulderInterval);
         trapSpikesInterval !== null && clearInterval(trapSpikesInterval);
-        rollerLocations !== null && clearInterval(rollersInterval);
+        rollersInterval !== null && clearInterval(rollersInterval);
     });
 </script>
 

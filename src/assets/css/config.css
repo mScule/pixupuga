@@ -38,7 +38,8 @@
 
     /* Filters */
     --drop-shadow:            drop-shadow(0px var(--size-buffer-small) 0px #00000055);
-    --drop-shadow-game:       drop-shadow(0px var(--size-buffer-small) 0px var(--color-0));
+    --shadow-display-game:    block;
+    --shadow-offset-game:     var(--size-buffer-small);
     --translate-y-game-solid: calc(-1 * var(--size-buffer-small));
 }
 
@@ -51,7 +52,6 @@
         --size-h1: normal;
         --size-h2: small;
 
-        --drop-shadow-game:       none;
         --translate-y-game-solid: 0;
     }
 }
